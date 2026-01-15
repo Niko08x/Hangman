@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif; /* Moderne Schriftart wie im Bild */
+    background-color: #5c6bc0; /* Die lila Hintergrundfarbe */
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Der weiße Karten-Container */
+.game-container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-wrap: wrap; /* Damit es auf kleinen Handys umbricht */
+    gap: 40px;
+    max-width: 900px;
+    width: 100%;
+    justify-content: center;
+}
+
+/* --- Linke Spalte (Zeichnung) --- */
+.left-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+canvas {
+    /* Entfernt alte Styles und nutzt den Style vom Bild */
+    background-color: transparent;
+    border-bottom: 4px solid #000; /* Die dicke schwarze Linie unten */
+    margin-bottom: 20px;
+}
+
+.game-title {
+    margin: 0;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Rechte Spalte (Steuerung) --- */
+.right-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1; /* Nimmt den restlichen Platz ein */
+    min-width: 300px;
+}
+
+#word-display {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+#word-display div {
+    font-size: 3rem; /* Größere Buchstaben */
+    font-weight: 600;
+    border-bottom: 4px solid #333;
+    min-width: 40px;
+    text-align: center;
+    color: #333;
+}
+
+/* Styles für Hinweis und Fehlerzähler (wie im Bild) */
+.hint-text {
+    text-align: center;
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.error-text {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* --- Tastatur --- */
+#keyboard {
+    display: grid;
+    /* 10 Spalten sehen ähnlicher aus wie im Bild */
+    grid-template-columns: repeat(10, 1fr); 
+    gap: 8px;
+    width: 100%;
+    max-width: 500px;
+}
+
+button {
+    padding: 12px 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #5c6bc0; /* Lila Buttons */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    transition: background-color 0.2s, transform 0.1s;
+    font-family: inherit;
+}
+
+button:hover:not(:disabled) {
+    background-color: #3f51b5; /* Dunkleres Lila beim Hover */
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background-color: #9fa8da; /* Helles ausgegrautes Lila */
+    cursor: not-allowed;
+}
